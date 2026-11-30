@@ -64,6 +64,9 @@ logs/pdf_preview/
 data/corpus_v2/train.jsonl
 data/corpus_v2/*_clean.jsonl
 
+# On-demand external benchmark cache (SecQA & CTIBench, downloaded at runtime)
+data/raw/canonical_security/
+
 # IDEs and OS files
 .vscode/
 .idea/

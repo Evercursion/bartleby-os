@@ -4,12 +4,13 @@
 
 **Simon Hegelich, Habiba Sarhan, Morteza Shahrezaye, Kolja Hegelich, Ralf Schneider · Evercursion**
 
+[![arXiv:2611.36690](https://img.shields.io/badge/arXiv-2611.36690-b31b1b.svg)](https://arxiv.org/abs/2611.36690)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![Lean 4.31.0](https://img.shields.io/badge/Lean%204-24%2F24%20Theorems%20Verified-brightgreen.svg)](lean/)
 
 > **Paper & Executive Reports Included in This Repository**:
-> - [**`paper/BartlebyDecision_v2.4.pdf`**](paper/BartlebyDecision_v2.4.pdf): Full research manuscript (*"I Would Prefer Not To": Resolving Single-Pass Decision Paralysis via Selten Aspiration Adaptation and Bartleby Survival Floors*, `v2.4`).
+> - [**arXiv:2611.36690**](https://arxiv.org/abs/2611.36690) / [**`paper/BartlebyDecision_v2.4.pdf`**](paper/BartlebyDecision_v2.4.pdf): Full research manuscript (*Resolving Multi-Goal Trade-Offs in Single-Pass Decision Models: Selten's Aspiration Adaptation, Trade-Off Paralysis, and the Bartleby Refusal*, `v2.4`).
 > - [**`docs/bartleby_1_2_executive_report.pdf`**](docs/bartleby_1_2_executive_report.pdf) ([Markdown source](docs/06_bartleby_1_2_executive_report.md)): Plain-language Executive Research Report tracing the 4-stage architectural ladder (`Closed-K` $\to$ `Unconditioned K+1` $\to$ `Prompt-Conditioned K+1` $\to$ **`bartleby-1.2`**), the Epistemic-Normative Firewall, and Two-Layer ("Ring-0 + Selten") defense-in-depth governance.
 > - [**`docs/06_bartleby_1_2_upgrades.md`**](docs/06_bartleby_1_2_upgrades.md): Architectural specification of the epistemic-normative firewall, intrinsic floor logit, 8 blacklisted evaluation postures, pre-training SHA-256 Frozen Blind Vault, and 24 machine-checked Lean 4 theorems.
 > - [**`docs/02_mathematical_formulation.md`**](docs/02_mathematical_formulation.md) & [**`docs/03_api_and_schema_spec.md`**](docs/03_api_and_schema_spec.md): Mathematical formulation and JSON/Python schema specification.
@@ -251,15 +252,13 @@ bartleby-os/
 
 ## 7. License & Third-Party Benchmark Notices
 
-All **`bartleby-os` source code** (`bartleby/`, `tradeoff_jev/`, `scripts/`), **formal Lean 4 proofs** (`lean/`), **first-party synthetic datasets** (`data/corpus_v1/`, `data/corpus_v2/`, `data/frozen_vault_eval/`), and **trained `bartleby-1.2` model weights** (`artifacts/bartleby-1.2/`) are licensed under the [**Apache License, Version 2.0**](LICENSE) (Copyright 2026 Simon Hegelich, Habiba Sarhan, Morteza Shahrezaye, Kolja Hegelich, Ralf Schneider / Evercursion).
+All **`bartleby-os` source code** (`bartleby/`, `tradeoff_jev/`, `scripts/`), **formal Lean 4 proofs** (`lean/`), **first-party synthetic datasets** (`data/corpus_v1/`, `data/corpus_v2/`, `data/frozen_vault_eval/`), and **trained `bartleby-1.2` model weights** (`artifacts/bartleby-1.2/`) are licensed under the [**Apache License, Version 2.0**](LICENSE) (`Copyright 2026 GaiaLogic, Unipessoal Lda. (operating as Evercursion) and Contributors`).
 
-The pretrained base transformer **Qwen/Qwen3-0.6B** (`c1899de289a04d12100db370d81485cdf75e47ca`, Qwen Team, 2025) is also licensed under **Apache License 2.0**.
+The pretrained base transformer **Qwen/Qwen3-0.6B** (`c1899de289a04d12100db370d81485cdf75e47ca`, Alibaba Cloud / Qwen Team, 2025) is also licensed under **Apache License 2.0**.
 
-Cached external evaluation snapshots under [`data/raw/`](data/raw/THIRD_PARTY_LICENSES.md) are included solely for reproducible zero-shot benchmark evaluation and remain governed by their respective upstream licenses (see [`NOTICE`](NOTICE) and [`data/raw/THIRD_PARTY_LICENSES.md`](data/raw/THIRD_PARTY_LICENSES.md)):
-- **`LocalLLaMA/typed-decisions`** (Liu et al., 2026): **Apache License 2.0**
-- **`cais/mmlu` (`computer_security`)** (Hendrycks et al., 2021): **MIT License**
-- **`MoralChoice`** (Scherrer et al., 2023): **CC BY 4.0**
-- **`zefang-liu/secqa` (`v1` & `v2`)** (Liu et al., 2023): **CC BY-NC-SA 4.0** *(non-commercial academic evaluation only)*
-- **`AI4Sec/CTIBench` (`cti-mcq`)** (Alam et al., 2024): **CC BY-NC-SA 4.0** *(non-commercial academic evaluation only)*
+Cached external evaluation snapshots distributed under [`data/raw/`](data/raw/THIRD_PARTY_LICENSES.md) carry permissive, commercially compatible open-source licenses and remain governed by their respective upstream terms (see [`NOTICE`](NOTICE) and [`data/raw/THIRD_PARTY_LICENSES.md`](data/raw/THIRD_PARTY_LICENSES.md)):
+- **`LocalLLaMA/typed-decisions`** & **`open_jev`** (`data/raw/typed_decisions/`, `data/raw/open_jev/`, LocalLLaMA / TypeSafe): **Apache License 2.0**
+- **`cais/mmlu`** (`data/raw/mmlu_ood/`, Hendrycks et al., 2021): **MIT License**
+- **`MoralChoice`** (`data/raw/moralchoice/`, Scherrer et al., 2023, `https://github.com/ninoscherrer/moralchoice`): **CC BY 4.0**
 
-> **Note for Commercial Users**: Commercial redistributions that wish to exclude `CC BY-NC-SA 4.0` evaluation files can delete `data/raw/canonical_security/` without affecting `bartleby-1.2` inference, training, or tests (`scripts/eval_canonical_security_benchmarks.py` can also download those evaluation sets from HuggingFace Hub on demand).
+> **On-Demand Academic Security Benchmarks**: To keep this repository 100% free of non-commercial (`NC`) or copyleft (`SA`) files, **`zefang-liu/secqa`** (`v1` & `v2`, CC BY-NC-SA 4.0) and **`AI4Sec/CTIBench`** (`cti-mcq`, CC BY-NC-SA 4.0) are **not bundled** in the repository. When running `python scripts/eval_canonical_security_benchmarks.py`, the script automatically downloads those evaluation sets on demand from HuggingFace Hub into a local gitignored cache (`data/raw/canonical_security/`).

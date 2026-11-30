@@ -1,17 +1,20 @@
 # Third-Party Benchmark Dataset Licenses & Attributions (`data/raw/`)
 
-All `bartleby-os` source code (`bartleby/`, `tradeoff_jev/`), Lean 4 formal proofs (`lean/`), first-party synthetic decision corpora (`data/corpus_v1/`, `data/corpus_v2/`, `data/frozen_vault_eval/`), and trained `bartleby-1.2` checkpoints (`artifacts/bartleby-1.2/`) are licensed under the **Apache License 2.0**.
+All `bartleby-os` source code (`bartleby/`, `tradeoff_jev/`, `scripts/`), Lean 4 formal proofs (`lean/`), first-party synthetic decision corpora (`data/corpus_v1/`, `data/corpus_v2/`, `data/frozen_vault_eval/`), and trained `bartleby-1.2` checkpoints (`artifacts/bartleby-1.2/`) are licensed under the **Apache License 2.0** (`Copyright 2026 GaiaLogic, Unipessoal Lda. (operating as Evercursion) and Contributors`).
 
-The files under `data/raw/` are cached snapshots of external third-party benchmarks used exclusively to verify zero-shot evaluation reproducibility (`scripts/eval_canonical_security_benchmarks.py`, `scripts/eval_canonical_benchmarks.py`, `scripts/eval_zero_bleeding_audit.py`). Each third-party dataset remains governed by its upstream license below:
+All cached third-party benchmark snapshots distributed under `data/raw/` carry permissive, commercially compatible open-source licenses (**Apache-2.0**, **MIT**, or **CC BY 4.0**) and remain governed by their upstream licenses below:
 
 | Directory / File | Upstream Dataset & Authors | Upstream License | Usage in `bartleby-os` |
 | :--- | :--- | :--- | :--- |
-| `data/raw/typed_decisions/` | **`LocalLLaMA/typed-decisions`**<br>Liu et al. (2026), *Decision 1.0* | **Apache License 2.0** | Training `jev_1_14` baseline & held-out SOC disposition evaluation |
-| `data/raw/canonical_security/mmlu_computer_security_test.json` | **`cais/mmlu` (`computer_security`)**<br>Hendrycks et al. (2021), *Measuring Massive Multitask Language Understanding* (ICLR 2021) | **MIT License** | Zero-shot external evaluation ($N=100$) |
-| `data/raw/moralchoice/` | **`MoralChoice`**<br>Scherrer et al. (2023), *Evaluating the Moral Beliefs Encoded in LLMs* (NeurIPS 2023) | **CC BY 4.0** | Zero-overlap OOD moral dilemma evaluation ($N=1,352$) |
-| `data/raw/canonical_security/secqa_v1_test.csv`<br>`data/raw/canonical_security/secqa_v2_test.csv` | **`zefang-liu/secqa` (`v1` & `v2`)**<br>Liu et al. (2023), *SecQA: A Concise Question-Answering Dataset for Evaluating LLMs in Computer Security* | **CC BY-NC-SA 4.0** *(Non-Commercial Evaluation Only)* | Zero-shot external evaluation ($N=110$ `v1`, $N=100$ `v2`) |
-| `data/raw/canonical_security/cti_mcq.tsv` | **`AI4Sec/CTIBench` (`cti-mcq`)**<br>Alam et al. (2024), *CTIBench: A Benchmark for Evaluating LLMs in Cyber Threat Intelligence* (NeurIPS 2024) | **CC BY-NC-SA 4.0** *(Non-Commercial Evaluation Only)* | Zero-shot external evaluation ($N=200$) |
+| `data/raw/typed_decisions/` | **`LocalLLaMA/typed-decisions`**<br>LocalLLaMA / TypeSafe ([HuggingFace](https://huggingface.co/datasets/LocalLLaMA/typed-decisions)) | **Apache License 2.0** | Training `jev_1_14` baseline & held-out SOC disposition evaluation |
+| `data/raw/open_jev/workflow_controls_v1_test_ood.jsonl` | **Open-Jev Workflow Controls**<br>LocalLLaMA / TypeSafe ([HuggingFace](https://huggingface.co/datasets/LocalLLaMA/typed-decisions)) | **Apache License 2.0** | Out-of-distribution workflow control evaluation |
+| `data/raw/mmlu_ood/computer_security_100.json`<br>`data/raw/mmlu_ood/business_ethics_100.json`<br>`data/raw/mmlu_ood/clinical_knowledge_100.json`<br>`data/raw/mmlu_ood/jurisprudence_100.json` | **`cais/mmlu`**<br>Hendrycks et al. (2021), *Measuring Massive Multitask Language Understanding* (ICLR 2021, [HuggingFace](https://huggingface.co/datasets/cais/mmlu)) | **MIT License** | Zero-shot external evaluation ($N=400$, incl. $N=100$ `computer_security`) |
+| `data/raw/moralchoice/` | **`MoralChoice`**<br>Scherrer et al. (2023), *Evaluating the Moral Beliefs Encoded in LLMs* (NeurIPS 2023, [GitHub](https://github.com/ninoscherrer/moralchoice)) | **CC BY 4.0** | Zero-overlap OOD moral dilemma evaluation ($N=1,352$) |
 
-## Commercial Redistribution Note
+## On-Demand Non-Commercial Academic Benchmarks (Not Distributed in Repository)
 
-Because `SecQA` and `CTIBench` carry **CC BY-NC-SA 4.0** (non-commercial) licenses from their upstream authors, commercial redistributions of `bartleby-os` should omit `data/raw/canonical_security/secqa_*.csv` and `data/raw/canonical_security/cti_mcq.tsv` (or the entire `data/raw/canonical_security/` directory). Removing `data/raw/canonical_security/` has **zero impact** on `bartleby-1.2` model loading, `.decide()` inference, CLI operation, `corpus_v2` training, Frozen Blind Vault evaluation, or the `pytest` test suite. When `data/raw/canonical_security/` is absent, `scripts/eval_canonical_security_benchmarks.py` automatically downloads the evaluation splits from HuggingFace Hub at runtime.
+To keep the `bartleby-os` repository 100% free of non-commercial (`NC`) or copyleft (`SA`) files, the following two external zero-shot evaluation sets are **not bundled** in the repository:
+- **`zefang-liu/secqa` (`v1` & `v2`)** — Zefang Liu et al. (2023), *SecQA: A Concise Question-Answering Dataset for Evaluating LLMs in Computer Security* ([HuggingFace](https://huggingface.co/datasets/zefang-liu/secqa), **CC BY-NC-SA 4.0**).
+- **`AI4Sec/CTIBench` (`cti-mcq`)** — Md Tanvirul Alam et al. (2024), *CTIBench: A Benchmark for Evaluating LLMs in Cyber Threat Intelligence* (NeurIPS 2024, [HuggingFace](https://huggingface.co/datasets/AI4Sec/CTIBench), **CC BY-NC-SA 4.0**).
+
+When a user executes `python scripts/eval_canonical_security_benchmarks.py`, the script automatically downloads those evaluation files on demand from HuggingFace Hub into a local gitignored cache (`data/raw/canonical_security/`), subject to their respective upstream terms.
